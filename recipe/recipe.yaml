@@ -1,6 +1,6 @@
 context:
-  version: "2026.1.1"
-  # python_min: "3.10"   # 3.10 is older the current conda-forge min
+  version: "2026.2.0"
+  python_min: "3.12"
 
 recipe:
   name: pymor
@@ -8,10 +8,10 @@ recipe:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pymor/pymor-${{ version }}.tar.gz
-  sha256: 3c13192c1453b1db1797cc67ef9938042dca48e2bcae6c828c36e925c55b0da7
+  sha256: 0a4f7db673cfea2bdc1a478c0eac19d0a8211a25b61fdccd1f6d9df6da369136
 
 build:
-  number: 4
+  number: 0
 
 outputs:
   - package:
@@ -36,13 +36,13 @@ outputs:
         - python >=${{ python_min }}
         - cyclopts
         - diskcache
-        - matplotlib-base >=3.5.0
-        - numpy >=1.21,!=1.25.0
+        - matplotlib-base >=3.7.3
+        - numpy >=1.26.0
         - packaging
         - pillow
         - pygments
         - qtpy >=2.3.1
-        - scipy >=1.8,!=1.15.0,!=1.15.1,!=1.15.2
+        - scipy >=1.11.2,!=1.15.0,!=1.15.1,!=1.15.2
         - threadpoolctl
 
     tests:
@@ -68,7 +68,7 @@ outputs:
         - slycot >=0.5.4
 
         # ann
-        - pytorch >=1.11.0
+        - pytorch >=2.2.0
 
         # ipyparallel
         - ipyparallel >=6.2.5
@@ -82,7 +82,7 @@ outputs:
         - ipywidgets >7
         - jupyterlab
         - jupyterlab-myst
-        - k3d >=2.15.2,<3
+        - k3d >=3
         - notebook
 
         # vtk
@@ -97,6 +97,9 @@ outputs:
         # scikit-fem
         - scikit-fem >=6.0.0
 
+        # pooch
+        - pooch
+
     tests:
       - python:
           python_version:
@@ -110,7 +113,9 @@ outputs:
 about:
   homepage: https://pymor.org
   license: "BSD-2-Clause AND BSD-3-Clause"
-  license_file: LICENSE.txt
+  license_file:
+    - LICENSE.txt
+    - LICENSES_bundled.txt
   summary: "Library for building model order reduction applications with Python"
   description: >
     pyMOR is a software library for building model order reduction applications with the Python programming language. All algorithms in pyMOR are formulated in terms of abstract interfaces, allowing generic implementations to work with different backends, from NumPy/SciPy to external partial differential equation solver
